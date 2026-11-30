@@ -154,6 +154,7 @@ activemq-data/
 DDS_project/.env
 .envrc
 .venv
+.env
 env/
 venv/
 ENV/
