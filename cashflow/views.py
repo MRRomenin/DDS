@@ -198,7 +198,7 @@ def display_directory(request):
 
     return render(request, 'transaction/directory.html', context=context)
 
-def delete_directory(request, directory):
+def delete_directory(request, directory: str):
     model = DIRECTORY_TRANSACTION.get(directory)
     if model is None:
         raise Http404
@@ -222,7 +222,7 @@ def delete_directory(request, directory):
         )
         return redirect('directory')
 
-def add_directory(request, method_object):
+def add_directory(request, method_object: str):
     model = DICT_OBJECTS_FORM.get(method_object)
 
     if request.method == 'POST':
@@ -241,7 +241,7 @@ def add_directory(request, method_object):
 
     return render(request, 'transaction/from_transact.html', context=context)
 
-def edit_directory(request, method_object, select_edit):
+def edit_directory(request, method_object: str, select_edit: str):
     model_entities = DIRECTORY_TRANSACTION.get(method_object)
     model_form = DICT_OBJECTS_FORM.get(select_edit)
 
